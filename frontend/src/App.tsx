@@ -1,18 +1,28 @@
-import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom'
-import MainLayout from './layouts/MainLayout'
-import Dashboard from './pages/Dashboard'
+import { Suspense } from 'react'
+import { BrowserRouter, useRoutes } from 'react-router-dom'
+import { Spin } from 'antd'
+import { appRoutes } from './config/routes'
 
-function App() {
+/** 路由渲染组件（支持 useRoutes 方式） */
+function AppRoutes() {
+  return useRoutes(appRoutes)
+}
+
+export default function App() {
   return (
     <BrowserRouter>
-      <Routes>
-        <Route path="/" element={<MainLayout />}>
-          <Route index element={<Navigate to="/dashboard" replace />} />
-          <Route path="dashboard" element={<Dashboard />} />
-        </Route>
-      </Routes>
+      <Suspense
+        fallback={
+          <div style={{
+            display: 'flex', alignItems: 'center', justifyContent: 'center',
+            height: '100vh', background: '#0A1628',
+          }}>
+            <Spin size="large" />
+          </div>
+        }
+      >
+        <AppRoutes />
+      </Suspense>
     </BrowserRouter>
   )
 }
-
-export default App

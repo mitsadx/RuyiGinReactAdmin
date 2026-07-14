@@ -2,10 +2,10 @@ import React from 'react'
 import ReactDOM from 'react-dom/client'
 import { ConfigProvider } from 'antd'
 import zhCN from 'antd/locale/zh_CN'
-import { ruyiTheme } from './styles/theme'
+import { ruyiTheme } from './core/theme'
 import App from './App'
 import './index.css'
-import './styles/animations.css'
+import './core/theme/animations.css'
 
 ReactDOM.createRoot(document.getElementById('root')!).render(
   <React.StrictMode>

@@ -1,0 +1,99 @@
+/* ============================================================
+   仪表盘模块样式
+   玻璃拟态 + 渐变 accent + 阴影系统
+   ============================================================ */
+
+.dashboard { max-width: 1400px; position: relative; }
+
+.dashboard-header {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 20px; flex-wrap: wrap; gap: 12px;
+  position: relative; z-index: 1;
+}
+
+/* ---- 统计卡片 ---- */
+.stat-card { border-radius: 14px !important; border: none !important; }
+
+.stat-card-glass {
+  background: rgba(255, 255, 255, 0.55) !important;
+  backdrop-filter: blur(16px) saturate(140%);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  border: 1px solid rgba(255, 255, 255, 0.50) !important;
+  box-shadow: 0 4px 16px rgba(11, 26, 48, 0.05), inset 0 1px 0 rgba(255, 255, 255, 0.55) !important;
+  position: relative; overflow: hidden;
+}
+
+.stat-card-glass:hover {
+  background: rgba(255, 255, 255, 0.72) !important;
+  box-shadow: 0 12px 32px rgba(11, 26, 48, 0.09), 0 0 0 1px rgba(37, 99, 235, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.6) !important;
+}
+
+.stat-card-glass::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; z-index: 1;
+}
+.stat-card-glass.accent-users::before { background: linear-gradient(90deg, #2563EB 0%, #3B82F6 100%); }
+.stat-card-glass.accent-active::before { background: linear-gradient(90deg, #06B6D4 0%, #10B981 100%); }
+.stat-card-glass.accent-orders::before { background: linear-gradient(90deg, #F59E0B 0%, #FBBF24 100%); }
+.stat-card-glass.accent-revenue::before { background: linear-gradient(90deg, #C9A063 0%, #D4B87A 100%); }
+
+.stat-card-glass::after {
+  content: '◆'; position: absolute; top: 12px; right: 70px;
+  font-size: 48px; color: #2563EB; opacity: 0.025; pointer-events: none;
+}
+
+.stat-card-glass.ant-card-hoverable:hover {
+  box-shadow: 0 12px 32px rgba(11, 26, 48, 0.09), 0 0 0 1px rgba(37, 99, 235, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.6) !important;
+}
+
+.stat-card-inner { display: flex; align-items: flex-start; justify-content: space-between; position: relative; z-index: 2; }
+.stat-card-info { flex: 1; }
+.stat-card-info .ant-statistic-content { margin-top: 4px; }
+.stat-card-trend { margin-top: 8px; font-size: 13px; }
+.stat-card-icon {
+  width: 52px; height: 52px; border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 24px; flex-shrink: 0; margin-left: 16px; position: relative; z-index: 2;
+}
+
+/* ---- 内容卡片 L1 轻玻璃 ---- */
+.chart-card-glass {
+  background: rgba(255, 255, 255, 0.50) !important;
+  backdrop-filter: blur(10px) saturate(130%);
+  -webkit-backdrop-filter: blur(10px) saturate(130%);
+  border: 1px solid rgba(255, 255, 255, 0.45) !important;
+  border-radius: 14px !important;
+  box-shadow: 0 2px 12px rgba(11, 26, 48, 0.04) !important;
+}
+
+/* ---- 图表 ---- */
+.chart-container { display: flex; height: 280px; gap: 12px; padding: 8px 0; }
+.chart-y-axis { display: flex; flex-direction: column; justify-content: space-between; align-items: flex-end; min-width: 42px; padding-bottom: 24px; font-size: 11px; color: #9CA3AF; }
+.chart-area { flex: 1; position: relative; padding-bottom: 24px; }
+.chart-grid-line { position: absolute; left: 0; right: 0; height: 1px; background: rgba(0, 0, 0, 0.05); }
+.chart-bars { position: relative; display: flex; align-items: flex-end; justify-content: space-around; height: 100%; z-index: 1; }
+.chart-bar-group { flex: 1; display: flex; align-items: flex-end; justify-content: center; height: 100%; position: relative; }
+.chart-bar { width: 28px; min-height: 4px; border-radius: 6px 6px 0 0; background: linear-gradient(180deg, #3B82F6 0%, #2563EB 100%); cursor: pointer; }
+.chart-bar:hover { background: linear-gradient(180deg, #60A5FA 0%, #3B82F6 100%); filter: brightness(1.1); }
+.chart-label { position: absolute; bottom: -22px; font-size: 11px; color: #9CA3AF; }
+.chart-line-overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; }
+
+/* ---- 快捷操作 ---- */
+.quick-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.quick-action-btn {
+  height: 48px !important; border-radius: 10px !important;
+  border: 1px solid #E5E7EB !important;
+  display: flex !important; align-items: center; justify-content: flex-start;
+  gap: 8px; font-size: 14px;
+  transition: all 0.25s ease;
+}
+.quick-action-btn:hover { border-color: #2563EB !important; color: #2563EB !important; background-color: rgba(37, 99, 235, 0.04) !important; transform: translateY(-1px); box-shadow: 0 2px 8px rgba(11, 26, 48, 0.06); }
+.quick-stats-item { display: flex; align-items: center; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid #F3F4F6; font-size: 13px; color: #334155; }
+.quick-stats-item:last-child { border-bottom: none; }
+.activity-item { margin-bottom: 4px; }
+
+@media (max-width: 768px) {
+  .dashboard-header { flex-direction: column; align-items: flex-start; }
+  .quick-actions { grid-template-columns: 1fr; }
+  .chart-container { height: 200px; }
+  .chart-bar { width: 18px; }
+}

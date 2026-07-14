@@ -1,0 +1,70 @@
+/* ============================================================
+   如意国风科技蓝 - 主布局样式 v2
+   玻璃拟态 + 渐变边框 + 光斑背景
+   ============================================================ */
+
+.ruyi-header {
+  background: rgba(10, 22, 40, 0.90) !important;
+  backdrop-filter: blur(22px) saturate(130%);
+  -webkit-backdrop-filter: blur(22px) saturate(130%);
+  border-bottom: none !important;
+  position: relative;
+}
+
+.ruyi-header::after {
+  content: '';
+  position: absolute; bottom: 0; left: 0; right: 0; height: 1px;
+  background: linear-gradient(90deg,
+    transparent 0%, rgba(201, 160, 99, 0.08) 20%,
+    rgba(201, 160, 99, 0.28) 50%, rgba(201, 160, 99, 0.08) 80%,
+    transparent 100%);
+  pointer-events: none;
+}
+
+.ant-layout-sider {
+  background: rgba(10, 22, 40, 0.85) !important;
+  backdrop-filter: blur(22px) saturate(120%);
+  -webkit-backdrop-filter: blur(22px) saturate(120%);
+}
+
+.ruyi-sider::after {
+  content: '';
+  position: absolute; top: 0; right: 0; bottom: 0; width: 1px;
+  background: linear-gradient(180deg,
+    transparent 0%, rgba(201, 160, 99, 0.10) 15%,
+    rgba(201, 160, 99, 0.30) 50%, rgba(201, 160, 99, 0.10) 85%,
+    transparent 100%);
+  pointer-events: none; z-index: 10;
+}
+
+.ant-menu-dark.ant-menu-inline .ant-menu-item,
+.ant-menu-dark.ant-menu-inline .ant-menu-submenu-title {
+  margin: 2px 0 !important; border-radius: 8px !important;
+}
+
+.ant-menu-dark .ant-menu-item-selected {
+  border-left: 3px solid #C9A063 !important; padding-left: 25px !important;
+}
+
+.ant-menu-dark .ant-menu-item-selected::after {
+  transform: translateY(-50%) scaleY(0) !important;
+}
+
+.ant-menu-dark .ant-menu-item:hover::after {
+  transform: translateY(-50%) scaleY(1);
+}
+
+.ruyi-logo span {
+  background: linear-gradient(135deg, #FFFFFF 0%, #C9A063 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.ant-layout-sider {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+.ant-layout {
+  transition: margin-left 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}

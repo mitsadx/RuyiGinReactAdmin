@@ -1,0 +1,160 @@
+/**
+ * 全局动效样式
+ * 如意国风科技蓝 - 动画系统
+ */
+
+/* ============================================================
+   1. Aurora 极光渐变背景
+   ============================================================ */
+.aurora-bg {
+  position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: 0;
+}
+
+.aurora-bg::before, .aurora-bg::after {
+  content: ''; position: absolute;
+  width: 200%; height: 200%; top: -50%; left: -50%;
+}
+
+.aurora-bg::before {
+  background:
+    radial-gradient(ellipse 80% 60% at 30% 20%, rgba(37, 99, 235, 0.12) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 70% at 70% 60%, rgba(59, 130, 246, 0.08) 0%, transparent 55%),
+    radial-gradient(ellipse 50% 50% at 50% 50%, rgba(201, 160, 99, 0.04) 0%, transparent 70%);
+  animation: aurora-drift-1 20s ease-in-out infinite;
+}
+
+.aurora-bg::after {
+  background:
+    radial-gradient(ellipse 70% 50% at 60% 70%, rgba(16, 185, 129, 0.07) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 60% at 20% 40%, rgba(139, 92, 246, 0.06) 0%, transparent 55%),
+    radial-gradient(ellipse 60% 40% at 45% 15%, rgba(59, 130, 246, 0.06) 0%, transparent 65%);
+  animation: aurora-drift-2 25s ease-in-out infinite;
+}
+
+@keyframes aurora-drift-1 {
+  0% { transform: translate(-10%, -5%) rotate(0deg) scale(1); }
+  25% { transform: translate(8%, 3%) rotate(3deg) scale(1.08); }
+  50% { transform: translate(12%, -2%) rotate(-2deg) scale(1.04); }
+  75% { transform: translate(-5%, 6%) rotate(1deg) scale(1.06); }
+  100% { transform: translate(-10%, -5%) rotate(0deg) scale(1); }
+}
+
+@keyframes aurora-drift-2 {
+  0% { transform: translate(8%, 6%) rotate(0deg) scale(1.05); }
+  33% { transform: translate(-6%, -8%) rotate(-3deg) scale(1.02); }
+  66% { transform: translate(-3%, 4%) rotate(2deg) scale(1.07); }
+  100% { transform: translate(8%, 6%) rotate(0deg) scale(1.05); }
+}
+
+/* ============================================================
+   2. 按钮微交互
+   ============================================================ */
+.ant-btn-primary {
+  transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease, filter 0.2s ease !important;
+}
+.ant-btn-primary:hover { transform: scale(1.04); box-shadow: 0 4px 16px rgba(37, 99, 235, 0.35) !important; filter: brightness(1.08); }
+.ant-btn-primary:active { transform: scale(0.97); filter: brightness(0.95); transition: transform 0.1s ease, filter 0.1s ease !important; }
+.ant-btn-default:hover { transform: translateY(-1px); box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08); border-color: #2563EB !important; color: #2563EB !important; }
+.ant-btn-default:active { transform: translateY(0); }
+.ant-btn-text:hover { background: rgba(37, 99, 235, 0.06) !important; }
+.ant-card-hoverable { transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease !important; }
+.ant-card-hoverable:hover { box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1) !important; }
+
+/* ============================================================
+   3. 菜单项动画
+   ============================================================ */
+.ant-menu-dark.ant-menu-inline .ant-menu-item,
+.ant-menu-dark.ant-menu-inline .ant-menu-submenu-title {
+  transition: background-color 0.2s ease, padding-left 0.2s ease, border-radius 0.2s ease !important;
+  position: relative; overflow: hidden;
+}
+
+.ant-menu-dark .ant-menu-item::after {
+  content: ''; position: absolute; left: 0; top: 50%;
+  transform: translateY(-50%) scaleY(0);
+  width: 3px; height: 60%;
+  background: #2563EB; border-radius: 0 4px 4px 0;
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.ant-menu-dark .ant-menu-item:hover { padding-left: 28px !important; }
+.ant-menu-dark .ant-menu-item-selected { padding-left: 28px !important; }
+.ant-menu-submenu-arrow { transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) !important; }
+
+/* ============================================================
+   4. 侧边栏折叠/展开动画
+   ============================================================ */
+.ant-menu-inline-collapsed .ant-menu-item .anticon { transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1); }
+.ant-menu-inline-collapsed .ant-menu-item:hover .anticon { transform: scale(1.2); }
+
+/* ============================================================
+   5. 图表入场动画
+   ============================================================ */
+.chart-bar { animation: bar-rise-in 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) both; }
+.chart-bar-group:nth-child(1) .chart-bar { animation-delay: 0s; }
+.chart-bar-group:nth-child(2) .chart-bar { animation-delay: 0.05s; }
+.chart-bar-group:nth-child(3) .chart-bar { animation-delay: 0.1s; }
+.chart-bar-group:nth-child(4) .chart-bar { animation-delay: 0.15s; }
+.chart-bar-group:nth-child(5) .chart-bar { animation-delay: 0.2s; }
+.chart-bar-group:nth-child(6) .chart-bar { animation-delay: 0.25s; }
+.chart-bar-group:nth-child(7) .chart-bar { animation-delay: 0.3s; }
+.chart-bar-group:nth-child(8) .chart-bar { animation-delay: 0.35s; }
+
+@keyframes bar-rise-in {
+  from { transform: scaleY(0); opacity: 0; }
+  to { transform: scaleY(1); opacity: 1; }
+}
+
+.chart-line-overlay polyline {
+  stroke-dasharray: 200; stroke-dashoffset: 200;
+  animation: line-draw 1.2s ease forwards 0.5s;
+}
+
+@keyframes line-draw { to { stroke-dashoffset: 0; } }
+
+.stat-card { animation: card-fade-up 0.5s ease both; }
+.stat-card:nth-child(1) { animation-delay: 0s; }
+.stat-card:nth-child(2) { animation-delay: 0.08s; }
+.stat-card:nth-child(3) { animation-delay: 0.16s; }
+.stat-card:nth-child(4) { animation-delay: 0.24s; }
+
+@keyframes card-fade-up {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.activity-item { animation: item-fade-in 0.4s ease both; }
+.ant-timeline-item:nth-child(1) .activity-item { animation-delay: 0s; }
+.ant-timeline-item:nth-child(2) .activity-item { animation-delay: 0.06s; }
+.ant-timeline-item:nth-child(3) .activity-item { animation-delay: 0.12s; }
+.ant-timeline-item:nth-child(4) .activity-item { animation-delay: 0.18s; }
+.ant-timeline-item:nth-child(5) .activity-item { animation-delay: 0.24s; }
+.ant-timeline-item:nth-child(6) .activity-item { animation-delay: 0.3s; }
+
+@keyframes item-fade-in {
+  from { opacity: 0; transform: translateX(-8px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+/* ============================================================
+   6. 通知铃铛
+   ============================================================ */
+.header-bell-icon { animation: bell-ring 4s ease-in-out infinite; }
+@keyframes bell-ring {
+  0%, 85%, 100% { transform: rotate(0deg); }
+  88% { transform: rotate(15deg); }
+  91% { transform: rotate(-15deg); }
+  94% { transform: rotate(8deg); }
+  97% { transform: rotate(-5deg); }
+}
+
+/* ============================================================
+   7. prefers-reduced-motion 无障碍
+   ============================================================ */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
