@@ -1,6 +1,11 @@
-/* ========== 仪表盘整体 ========== */
+/* ============================================================
+   仪表盘样式 v2 - 玻璃拟态 + 渐变 accent + 阴影系统
+   ============================================================ */
+
+/* ---------- 整体 ---------- */
 .dashboard {
   max-width: 1400px;
+  position: relative;
 }
 
 /* 页面标题行 */
@@ -11,23 +16,100 @@
   margin-bottom: 20px;
   flex-wrap: wrap;
   gap: 12px;
+  position: relative;
+  z-index: 1;
 }
 
-/* ========== 统计卡片 ========== */
+/* ============================================================
+   统计卡片 - 玻璃拟态 + 渐变 accent
+   ============================================================ */
+
+/* 基础统计卡片 */
 .stat-card {
-  border-radius: 10px !important;
-  transition: transform 0.2s, box-shadow 0.2s;
+  border-radius: 14px !important;
+  border: none !important;
+  /* 入场动画在 animations.css 统一定义 */
 }
 
-.stat-card:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+/* 玻璃拟态卡片 */
+.stat-card-glass {
+  /* 半透明白底 + 毛玻璃模糊 */
+  background: rgba(255, 255, 255, 0.55) !important;
+  backdrop-filter: blur(16px) saturate(140%);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+
+  /* 半透明边框 */
+  border: 1px solid rgba(255, 255, 255, 0.50) !important;
+
+  /* 内阴影增强玻璃质感 */
+  box-shadow:
+    0 4px 16px rgba(11, 26, 48, 0.05),
+    inset 0 1px 0 rgba(255, 255, 255, 0.55) !important;
+
+  /* 用于渐变 accent 条的 relative 定位 */
+  position: relative;
+  overflow: hidden;
 }
 
+.stat-card-glass:hover {
+  background: rgba(255, 255, 255, 0.72) !important;
+  box-shadow:
+    0 12px 32px rgba(11, 26, 48, 0.09),
+    0 0 0 1px rgba(37, 99, 235, 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 0.6) !important;
+}
+
+/* 渐变 accent 顶部条 */
+.stat-card-glass::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  z-index: 1;
+}
+
+.stat-card-glass.accent-users::before {
+  background: linear-gradient(90deg, #2563EB 0%, #3B82F6 100%);
+}
+.stat-card-glass.accent-active::before {
+  background: linear-gradient(90deg, #06B6D4 0%, #10B981 100%);
+}
+.stat-card-glass.accent-orders::before {
+  background: linear-gradient(90deg, #F59E0B 0%, #FBBF24 100%);
+}
+.stat-card-glass.accent-revenue::before {
+  background: linear-gradient(90deg, #C9A063 0%, #D4B87A 100%);
+}
+
+/* 卡片右上角品牌水印装饰 */
+.stat-card-glass::after {
+  content: '◆';
+  position: absolute;
+  top: 12px;
+  right: 70px;
+  font-size: 48px;
+  color: #2563EB;
+  opacity: 0.025;
+  pointer-events: none;
+}
+
+/* 覆盖 ant Card hoverable 默认阴影 */
+.stat-card-glass.ant-card-hoverable:hover {
+  box-shadow:
+    0 12px 32px rgba(11, 26, 48, 0.09),
+    0 0 0 1px rgba(37, 99, 235, 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 0.6) !important;
+}
+
+/* ---------- 卡片内部 ---------- */
 .stat-card-inner {
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
+  position: relative;
+  z-index: 2;
 }
 
 .stat-card-info {
@@ -39,7 +121,7 @@
 }
 
 .stat-card-trend {
-  margin-top: 6px;
+  margin-top: 8px;
   font-size: 13px;
 }
 
@@ -53,13 +135,30 @@
   font-size: 24px;
   flex-shrink: 0;
   margin-left: 16px;
+  position: relative;
+  z-index: 2;
 }
 
-/* ========== 图表区 ========== */
+/* ============================================================
+   内容卡片 - L1 轻玻璃
+   ============================================================ */
+.chart-card-glass {
+  background: rgba(255, 255, 255, 0.50) !important;
+  backdrop-filter: blur(10px) saturate(130%);
+  -webkit-backdrop-filter: blur(10px) saturate(130%);
+  border: 1px solid rgba(255, 255, 255, 0.45) !important;
+  border-radius: 14px !important;
+  box-shadow: 0 2px 12px rgba(11, 26, 48, 0.04) !important;
+}
+
+/* ============================================================
+   图表区
+   ============================================================ */
 .chart-container {
   display: flex;
-  height: 260px;
-  gap: 8px;
+  height: 280px;
+  gap: 12px;
+  padding: 8px 0;
 }
 
 .chart-y-axis {
@@ -84,7 +183,7 @@
   left: 0;
   right: 0;
   height: 1px;
-  background: rgba(0, 0, 0, 0.06);
+  background: rgba(0, 0, 0, 0.05);
 }
 
 .chart-bars {
@@ -106,16 +205,17 @@
 }
 
 .chart-bar {
-  width: 22px;
+  width: 28px;
   min-height: 4px;
-  border-radius: 4px 4px 0 0;
+  border-radius: 6px 6px 0 0;
   background: linear-gradient(180deg, #3B82F6 0%, #2563EB 100%);
-  transition: height 0.3s;
   cursor: pointer;
+  /* 入场动画在 animations.css 统一定义 */
 }
 
 .chart-bar:hover {
   background: linear-gradient(180deg, #60A5FA 0%, #3B82F6 100%);
+  filter: brightness(1.1);
 }
 
 .chart-bar.primary {
@@ -138,7 +238,9 @@
   pointer-events: none;
 }
 
-/* ========== 快捷操作 ========== */
+/* ============================================================
+   快捷操作
+   ============================================================ */
 .quick-actions {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -146,42 +248,52 @@
 }
 
 .quick-action-btn {
-  height: 44px !important;
-  border-radius: 8px !important;
+  height: 48px !important;
+  border-radius: 10px !important;
   border: 1px solid #E5E7EB !important;
   display: flex !important;
   align-items: center;
   justify-content: flex-start;
   gap: 8px;
-  font-size: 13px;
-  transition: all 0.2s;
+  font-size: 14px;
+  transition:
+    border-color 0.2s ease,
+    color 0.2s ease,
+    background-color 0.2s ease,
+    transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1) !important;
 }
 
 .quick-action-btn:hover {
   border-color: #2563EB !important;
   color: #2563EB !important;
   background-color: rgba(37, 99, 235, 0.04) !important;
+  transform: translateY(-2px);
 }
 
 .quick-stats-item {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 8px 0;
+  padding: 10px 0;
   border-bottom: 1px solid #F3F4F6;
   font-size: 13px;
+  color: #334155;
 }
 
 .quick-stats-item:last-child {
   border-bottom: none;
 }
 
-/* ========== 活动列表 ========== */
+/* ============================================================
+   活动列表
+   ============================================================ */
 .activity-item {
   margin-bottom: 4px;
 }
 
-/* ========== 响应式 ========== */
+/* ============================================================
+   响应式
+   ============================================================ */
 @media (max-width: 768px) {
   .dashboard-header {
     flex-direction: column;
@@ -197,6 +309,8 @@
   }
 
   .chart-bar {
-    width: 14px;
+    width: 18px;
   }
 }
+
+/* prefers-reduced-motion 已在 animations.css 全局处理 */

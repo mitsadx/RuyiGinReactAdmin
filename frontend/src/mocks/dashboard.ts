@@ -6,7 +6,8 @@ export interface StatCard {
   prefix?: string
   suffix?: string
   trend: number
-  icon: string
+  /** 渐变 accent 类名: 'users' | 'active' | 'orders' | 'revenue' */
+  accent: 'users' | 'active' | 'orders' | 'revenue'
   color: string
 }
 
@@ -31,29 +32,29 @@ export const statCards: StatCard[] = [
     title: '用户总数',
     value: 12846,
     trend: 12.5,
-    icon: 'team',
+    accent: 'users',
     color: '#2563EB',
   },
   {
     title: '今日活跃',
     value: 3421,
     trend: 8.2,
-    icon: 'user',
-    color: '#10B981',
+    accent: 'active',
+    color: '#06B6D4',
   },
   {
     title: '订单总量',
     value: 9862,
     trend: -3.1,
-    icon: 'order',
+    accent: 'orders',
     color: '#F59E0B',
   },
   {
     title: '营收总额',
-    value: '¥ 128,460',
+    value: 128460,
     trend: 15.8,
-    icon: 'money',
-    color: '#EF4444',
+    accent: 'revenue',
+    color: '#C9A063',
   },
 ]
 

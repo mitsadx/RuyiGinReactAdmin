@@ -15,6 +15,9 @@ import {
 } from '@ant-design/icons'
 import { statCards, chartData, recentActivities, quickActions } from '../../mocks/dashboard'
 import { customColors } from '../../styles/theme'
+import TiltCard from '../../components/TiltCard'
+import CountUpStatistic from '../../components/CountUpStatistic'
+import ParticlesBackground from '../../components/ParticlesBackground'
 import './index.css'
 
 const { Title, Text } = Typography
@@ -30,20 +33,48 @@ const iconMap: Record<string, React.ReactNode> = {
   chart: <BarChartOutlined />,
 }
 
+/** 渲染卡片的数值：数字类型使用滚动动画，字符串类型直接显示 */
+function renderStatValue(card: (typeof statCards)[number]) {
+  if (typeof card.value === 'number') {
+    return (
+      <CountUpStatistic
+        value={card.value}
+        prefix={card.accent === 'revenue' ? '¥ ' : undefined}
+        valueStyle={{ fontSize: 32, fontWeight: 700, color: customColors.textHeading }}
+      />
+    )
+  }
+  return (
+    <Statistic
+      value={card.value}
+      valueStyle={{ fontSize: 32, fontWeight: 700, color: customColors.textHeading }}
+    />
+  )
+}
+
 export default function Dashboard() {
-  // 按 category 分组图表数据
   const categories = [...new Set(chartData.map((d) => d.category))]
   const maxValue = Math.max(...chartData.map((d) => d.value))
 
   return (
     <div className="dashboard">
+      {/* ========== 粒子网络背景 ========== */}
+      <ParticlesBackground
+        particleCount={70}
+        maxDistance={130}
+        zIndex={0}
+        opacity={0.5}
+      />
+
       {/* ========== 页面标题 ========== */}
       <div className="dashboard-header">
         <div>
-          <Title level={4} style={{ margin: 0 }}>
+          <Title level={4} style={{ margin: 0, color: customColors.textHeading }}>
             仪表盘
           </Title>
-          <Text type="secondary">欢迎回来，管理员。以下是系统概览。</Text>
+          <Text style={{ color: customColors.textTertiary }}>
+            欢迎回来，管理员。以下是系统概览。
+          </Text>
         </div>
         <Space>
           <Button icon={<EyeOutlined />}>预览首页</Button>
@@ -53,56 +84,59 @@ export default function Dashboard() {
         </Space>
       </div>
 
-      {/* ========== 统计卡片 ========== */}
-      <Row gutter={[20, 20]} style={{ marginBottom: 20 }}>
+      {/* ========== 统计卡片（3D 倾斜 + 聚光灯 + 玻璃拟态 + 渐变条） ========== */}
+      <Row gutter={[20, 20]} style={{ marginBottom: 24, position: 'relative', zIndex: 1 }}>
         {statCards.map((card) => (
           <Col xs={24} sm={12} lg={6} key={card.title}>
-            <Card
-              className="stat-card"
-              hoverable
-              style={{ borderTop: `3px solid ${card.color}` }}
+            <TiltCard
+              maxTilt={5}
+              perspective={800}
+              spotlightColor="rgba(59, 130, 246, 0.10)"
             >
-              <div className="stat-card-inner">
-                <div className="stat-card-info">
-                  <Text type="secondary" style={{ fontSize: 13 }}>
-                    {card.title}
-                  </Text>
-                  <Statistic
-                    value={card.value}
-                    valueStyle={{ fontSize: 28, fontWeight: 700, color: '#1a1a2e' }}
-                  />
-                  <div className="stat-card-trend">
-                    {card.trend >= 0 ? (
-                      <span style={{ color: '#10B981' }}>
-                        <ArrowUpOutlined /> {card.trend}%
-                      </span>
-                    ) : (
-                      <span style={{ color: '#EF4444' }}>
-                        <ArrowDownOutlined /> {Math.abs(card.trend)}%
-                      </span>
-                    )}
-                    <Text type="secondary" style={{ fontSize: 12, marginLeft: 6 }}>
-                      较昨日
+              <Card
+                className={`stat-card stat-card-glass accent-${card.accent}`}
+                hoverable
+              >
+                <div className="stat-card-inner">
+                  <div className="stat-card-info">
+                    <Text style={{ fontSize: 13, color: customColors.textSecondary }}>
+                      {card.title}
                     </Text>
+                    {renderStatValue(card)}
+                    <div className="stat-card-trend">
+                      {card.trend >= 0 ? (
+                        <span style={{ color: '#10B981', fontWeight: 500 }}>
+                          <ArrowUpOutlined /> {card.trend}%
+                        </span>
+                      ) : (
+                        <span style={{ color: '#EF4444', fontWeight: 500 }}>
+                          <ArrowDownOutlined /> {Math.abs(card.trend)}%
+                        </span>
+                      )}
+                      <Text style={{ fontSize: 12, marginLeft: 6, color: customColors.textTertiary }}>
+                        较昨日
+                      </Text>
+                    </div>
+                  </div>
+                  <div
+                    className="stat-card-icon"
+                    style={{ backgroundColor: `${card.color}15`, color: card.color }}
+                  >
+                    {iconMap[card.icon]}
                   </div>
                 </div>
-                <div
-                  className="stat-card-icon"
-                  style={{ backgroundColor: `${card.color}15`, color: card.color }}
-                >
-                  {iconMap[card.icon]}
-                </div>
-              </div>
-            </Card>
+              </Card>
+            </TiltCard>
           </Col>
         ))}
       </Row>
 
       {/* ========== 图表区域 + 快捷操作 ========== */}
-      <Row gutter={[20, 20]} style={{ marginBottom: 20 }}>
+      <Row gutter={[20, 20]} style={{ marginBottom: 24, position: 'relative', zIndex: 1 }}>
         {/* 趋势图 */}
         <Col xs={24} lg={16}>
           <Card
+            className="chart-card-glass"
             title={
               <Space>
                 <ThunderboltOutlined style={{ color: customColors.techBlue }} />
@@ -176,6 +210,7 @@ export default function Dashboard() {
         {/* 快捷操作 */}
         <Col xs={24} lg={8}>
           <Card
+            className="chart-card-glass"
             title={
               <Space>
                 <ThunderboltOutlined style={{ color: customColors.gold }} />
@@ -213,8 +248,10 @@ export default function Dashboard() {
         </Col>
       </Row>
 
-      {/* ========== 底部：最近活动 ========== */}
+      {/* ========== 最近活动 ========== */}
       <Card
+        className="chart-card-glass"
+        style={{ position: 'relative', zIndex: 1 }}
         title={
           <Space>
             <BellOutlined style={{ color: customColors.techBlue }} />
@@ -239,12 +276,12 @@ export default function Dashboard() {
             children: (
               <div className="activity-item">
                 <Space size={4}>
-                  <Text strong>{activity.user}</Text>
-                  <Text type="secondary">{activity.action}</Text>
-                  <Text strong>{activity.target}</Text>
+                  <Text strong style={{ color: customColors.textPrimary }}>{activity.user}</Text>
+                  <Text style={{ color: customColors.textSecondary }}>{activity.action}</Text>
+                  <Text strong style={{ color: customColors.textPrimary }}>{activity.target}</Text>
                 </Space>
                 <br />
-                <Text type="secondary" style={{ fontSize: 12 }}>
+                <Text style={{ fontSize: 12, color: customColors.textDisabled }}>
                   {activity.time}
                 </Text>
               </div>

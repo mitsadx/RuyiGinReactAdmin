@@ -10,7 +10,6 @@ import {
   MenuFoldOutlined,
   MenuUnfoldOutlined,
   LogoutOutlined,
-  AppstoreOutlined,
   TeamOutlined,
   FileTextOutlined,
   SafetyCertificateOutlined,
@@ -86,7 +85,7 @@ export default function MainLayout() {
 
   return (
     <Layout style={{ height: '100vh', width: '100vw', overflow: 'hidden' }}>
-      {/* ========== 顶部导航 ========== */}
+      {/* ========== 顶部导航 - 玻璃拟态 ========== */}
       <Header
         className="ruyi-header"
         style={{
@@ -101,7 +100,6 @@ export default function MainLayout() {
           left: 0,
           right: 0,
           zIndex: 100,
-          boxShadow: '0 1px 4px rgba(0, 0, 0, 0.15)',
         }}
       >
         {/* 左侧：收起按钮 + Logo */}
@@ -145,7 +143,10 @@ export default function MainLayout() {
         {/* 右侧：通知 + 用户 */}
         <div style={{ display: 'flex', alignItems: 'center', gap: 18 }}>
           <Badge count={5} size="small">
-            <BellOutlined style={{ color: 'rgba(255,255,255,0.8)', fontSize: 18, cursor: 'pointer' }} />
+            <BellOutlined
+              className="header-bell-icon"
+              style={{ color: 'rgba(255,255,255,0.8)', fontSize: 18, cursor: 'pointer' }}
+            />
           </Badge>
           <Dropdown menu={{ items: userMenuItems }} placement="bottomRight">
             <Space style={{ cursor: 'pointer', color: '#fff' }}>
@@ -161,8 +162,9 @@ export default function MainLayout() {
       </Header>
 
       <Layout style={{ marginTop: 56 }}>
-        {/* ========== 左侧边栏 ========== */}
+        {/* ========== 左侧边栏 - 深色玻璃 ========== */}
         <Sider
+          className="ruyi-sider"
           collapsible
           collapsed={collapsed}
           trigger={null}
@@ -176,7 +178,6 @@ export default function MainLayout() {
             top: 56,
             bottom: 0,
             zIndex: 99,
-            borderRight: `1px solid rgba(201, 160, 99, 0.12)`,
           }}
         >
           <Menu
@@ -209,9 +210,14 @@ export default function MainLayout() {
               height: 'calc(100vh - 56px)',
               overflowY: 'auto',
               overflowX: 'hidden',
+              position: 'relative',
             }}
           >
-            <Outlet />
+            {/* Aurora 极光渐变背景 */}
+            <div className="aurora-bg" />
+            <div style={{ position: 'relative', zIndex: 1 }}>
+              <Outlet />
+            </div>
           </Content>
         </Layout>
       </Layout>

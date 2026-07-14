@@ -5,6 +5,7 @@ import zhCN from 'antd/locale/zh_CN'
 import { ruyiTheme } from './styles/theme'
 import App from './App'
 import './index.css'
+import './styles/animations.css'
 
 ReactDOM.createRoot(document.getElementById('root')!).render(
   <React.StrictMode>
